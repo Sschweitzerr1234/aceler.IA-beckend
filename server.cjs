@@ -33,6 +33,11 @@ app.post("/api/prompts", (req, res) => {
   });
 });
 
-app.listen(3001, "127.0.0.1", () => {
-  console.log("Backend rodando em http://127.0.0.1:3001");
+// No Render (e em outras hospedagens) a porta vem em process.env.PORT
+// e o servidor precisa escutar em 0.0.0.0 para receber conexões externas.
+const PORT = Number(process.env.PORT) || 3001;
+const HOST = process.env.HOST || "0.0.0.0";
+
+app.listen(PORT, HOST, () => {
+  console.log(`Backend rodando em http://${HOST}:${PORT}`);
 });
