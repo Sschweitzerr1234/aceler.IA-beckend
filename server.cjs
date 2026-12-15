@@ -1,6 +1,13 @@
 const express = require("express");
 const app = express();
 
+app.get("/", (req, res) => {
+  res.json({
+    status: "ok",
+    endpoints: ["GET /api/health", "POST /api/prompts"]
+  });
+});
+
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
@@ -33,11 +40,7 @@ app.post("/api/prompts", (req, res) => {
   });
 });
 
-// No Render (e em outras hospedagens) a porta vem em process.env.PORT
-// e o servidor precisa escutar em 0.0.0.0 para receber conexões externas.
-const PORT = Number(process.env.PORT) || 3001;
-const HOST = process.env.HOST || "0.0.0.0";
-
-app.listen(PORT, HOST, () => {
-  console.log(`Backend rodando em http://${HOST}:${PORT}`);
+const PORT = Number(process.env.PORT) || 3000;
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Backend rodando em http://0.0.0.0:${PORT}`);
 });
